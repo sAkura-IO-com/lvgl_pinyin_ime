@@ -98,6 +98,11 @@ E ime_dict: dict partition is not a dictionary (1142170 bytes, starts with FF FF
 就把这个选项换回 `LV_PINYIN_IME_DICT_SRC_PARTITION`，并跑一次
 [`tools/flash_dict.ps1`](../../tools/flash_dict.ps1)。
 
+想换一份更全的词库（例如合并 Rime 词库）：把 `*.dict.yaml` 放进
+[`data/dict/thirdparty_dic/`](../../data/dict/thirdparty_dic/README.md)，执行
+`python tools\import_thirdparty_dict.py`，然后重新 `idf.py build` —— 合并后的词库
+会被编进固件，不依赖任何分区。
+
 **字库**默认也编进应用（`FONT_SRC_EMBEDDED`）：字符集 = GB2312 + ASCII（`0x20`–`0x7E`）
 + `data/dict/` 下三个词表里出现的**全部**字符 + `extra_chars.txt`，合计约 1.7 万字；
 所以键盘上的拉丁字母、数字、拼音串和中英文候选都有字形，不会画成方框。

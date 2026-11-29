@@ -50,6 +50,12 @@ Desktop.ini
 others/
 *.dat
 
+# Third-party dictionaries are downloaded by the user, never committed: only the
+# README that explains how to drop one in and import it stays tracked.
+# (data/dict/rawdict_utf16_65105_freq.txt and friends remain tracked.)
+data/dict/thirdparty_dic/*
+!data/dict/thirdparty_dic/README.md
+
 # Build trees under the tracked host test / probe sources.
 test_apps/*/build/
 test_apps/idf_component_build/

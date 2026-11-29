@@ -27,7 +27,7 @@ commit target and pinyin decoding.
 - Engine: [libgooglepinyin](https://salsa.debian.org/input-method-team/libgooglepinyin) (vendored, Apache-2.0)
 - Keyboards: 26-key full keyboard + 9-key (T9), plus a shared digit / symbol panel set
 - Input: full pinyin, phrases, whole sentences, candidate paging, syllable separator `'`, Chinese/English toggle
-- Dictionary: flash partition / SD card / embedded, with an automatic fallback to the embedded copy when the `dict` partition is missing
+- Dictionary: flash partition / SD card / embedded, with an automatic fallback to the embedded copy when the `dict` partition is missing; third-party Rime dictionaries can be dropped into `data/dict/thirdparty_dic/` and merged with `tools/import_thirdparty_dict.py`
 - Fonts: embedded as C arrays by default (nothing to flash); a `font` partition is optional
 - Voice input (optional): iFlytek streaming dictation - the component runs the protocol, your application supplies the socket and the microphone
 - Targets: ESP32-S3 (primary), ESP32-P4; ESP32-S31 is a preview target

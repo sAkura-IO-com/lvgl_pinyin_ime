@@ -26,7 +26,8 @@
 - 引擎：[libgooglepinyin](https://salsa.debian.org/input-method-team/libgooglepinyin)（内置，Apache-2.0）
 - 键盘：26 键全键盘 + 9 键（T9），外加共用的数字/符号面板
 - 输入：全拼、词组、整句，带候选翻页、音节分隔符 `'`、中英切换
-- 词库：flash 分区 / SD 卡 / 内嵌三种来源，`dict` 分区缺失时自动回退到内嵌副本
+- 词库：flash 分区 / SD 卡 / 内嵌三种来源，`dict` 分区缺失时自动回退到内嵌副本；
+  第三方 Rime 词库可放到 `data/dict/thirdparty_dic/` 用 `tools/import_thirdparty_dict.py` 一键合并
 - 字体：默认以 C 数组内嵌进固件，无需烧录分区；也可改用 `font` 分区
 - 语音输入（可选）：讯飞流式听写，组件跑协议，应用提供 socket 与麦克风
 - 目标平台：ESP32-S3（主要）、ESP32-P4；ESP32-S31 为 preview 目标

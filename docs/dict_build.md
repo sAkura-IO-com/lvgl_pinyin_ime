@@ -252,6 +252,25 @@ type generated\font_coverage_report.txt                   # 看还缺什么（�
 SD 扩展词库（`ime_ext.bin`）同样只有格式约定、尚无实现，见
 [dict_format.md](./dict_format.md) 第 1 节。所以**改词表重新生成是唯一途径**。
 
+### 4.4 第三方词库（Rime）一键导入
+
+仓库不附带第三方词库（授权不归我们），但支持把 Rime 生态的词库合并进来：
+把 `*.dict.yaml` 放进 [`data/dict/thirdparty_dic/`](../data/dict/thirdparty_dic/README.md)
+（rime-ice / 雾凇拼音、万象拼音、白霜拼音……），然后
+
+```powershell
+python tools\import_thirdparty_dict.py
+```
+
+脚本会规范化拼音（去声调、`ü→v`）、按引擎限制过滤（≤ 4 字、音节数＝字数）、
+把第三方权重**分位数映射**到内置词频分布（否则两种量纲一混，导入词会整体挤到第一页）、
+按（词 + 拼音）去重合并，然后重新生成 `data/dict/dict_pinyin.dat` ——
+**下次 `idf.py build` 就会把合并后的词库编进固件**（内嵌）或可用
+`tools\flash_dict.ps1 -Dict` 烧 `dict` 分区。
+
+出现新汉字时会自动重跑 `gen_charset.py` + `gen_font.py`（`--no-fonts` 可关闭），
+否则新词的候选会画成方框。详见该目录下的 README。
+
 ---
 
 ## 5. 让设备用上新词库
