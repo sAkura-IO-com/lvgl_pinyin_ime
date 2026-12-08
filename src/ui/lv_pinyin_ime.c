@@ -101,6 +101,13 @@ void ime_root_delete_cb(lv_event_t *e)
 #define IME_UI_ROW_HEIGHT_MIN IME_LAYOUT_MIN_KEY_HEIGHT
 #define IME_UI_ROW_HEIGHT_MAX IME_LAYOUT_MAX_KEY_HEIGHT
 
+static int32_t s_key_width_px;
+
+void lv_pinyin_ime_set_key_width(int px)
+{
+    s_key_width_px = px > 0 ? px : 0;
+}
+
 void lv_pinyin_ime_set_row_height(int px)
 {
     if (px <= 0) {
@@ -286,9 +293,21 @@ lv_obj_t *lv_pinyin_ime_create(lv_obj_t *parent)
 
     ime_ui_build_candidates(ctx);
 
-    ctx->kb_rows = lv_obj_create(ctx->obj);
+    /* 候选/拼音栏固定在 root 宽度；按键区放进一个横向滚动容器，宽度可大于屏幕 */
+    lv_obj_t *kb_scroll = lv_obj_create(ctx->obj);
+    lv_obj_remove_style_all(kb_scroll);
+    lv_obj_set_width(kb_scroll, LV_PCT(100));
+    lv_obj_set_height(kb_scroll, LV_SIZE_CONTENT);
+    lv_obj_set_scroll_dir(kb_scroll, LV_DIR_HOR);
+    lv_obj_set_scrollbar_mode(kb_scroll, LV_SCROLLBAR_MODE_OFF);
+
+    ctx->kb_rows = lv_obj_create(kb_scroll);
     lv_obj_remove_style_all(ctx->kb_rows);
-    lv_obj_set_width(ctx->kb_rows, LV_PCT(100));
+    if (s_key_width_px > 0) {
+        lv_obj_set_width(ctx->kb_rows, s_key_width_px);
+    } else {
+        lv_obj_set_width(ctx->kb_rows, LV_PCT(100));
+    }
     lv_obj_set_height(ctx->kb_rows, LV_SIZE_CONTENT);
     /*
      * ★ 这里**没有** flex 布局：按键是 kb_rows 的直接子对象，位置和尺寸全部来自

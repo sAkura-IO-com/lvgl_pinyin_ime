@@ -78,6 +78,13 @@ void lv_pinyin_ime_set_row_height(int px);
 void lv_pinyin_ime_set_fit_height(int px);
 
 /**
+ * Override the keyboard key-area width (px), independent of the widget width.
+ * Candidate/pinyin bar stays at widget width; only key rows scroll horizontally.
+ * 0 restores default (100% of widget width). Call BEFORE create().
+ */
+void lv_pinyin_ime_set_key_width(int px);
+
+/**
  * Bind a text area as the commit target.
  *
  * @param ime  IME root object
